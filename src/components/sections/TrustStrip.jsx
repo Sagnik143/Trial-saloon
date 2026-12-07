@@ -10,11 +10,10 @@ export default function TrustStrip() {
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8 items-center">
           <div className="flex items-baseline justify-between sm:justify-start sm:gap-4">
             <span className="text-[0.68rem] tracking-[0.22em] uppercase text-[#5F6256]">
-              Client trust
+              Salon
             </span>
             <p className="text-sm text-[#242620] font-medium">
-              {SALON_INFO.rating.score} / {SALON_INFO.rating.scale} rating ·{' '}
-              {SALON_INFO.rating.reviewCount} {SALON_INFO.rating.source}
+              {SALON_INFO.name} · Formerly {SALON_INFO.formerName}
             </p>
           </div>
 

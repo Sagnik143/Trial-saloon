@@ -214,9 +214,8 @@ export default function EnquiryModal({ isOpen, initialService = '', onClose }) {
             </div>
 
             <p className="text-xs text-[#5F6256] leading-relaxed">
-              Online enquiry submission and WhatsApp routing are shown in preview mode for this
-              design demonstration and will activate once the salon&apos;s WhatsApp number is
-              confirmed.
+              This is a demonstration preview only—no message has been sent. Please call{' '}
+              {SALON_INFO.phone.display} to book directly.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-3">

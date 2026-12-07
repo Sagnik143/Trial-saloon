@@ -14,9 +14,8 @@ export default function AppointmentSection({ onOpenEnquiry, onOpenWhatsApp }) {
               Your next good <span className="italic font-light text-[#E2D9CB]">hair day.</span>
             </h2>
             <p className="text-[1rem] leading-[1.72] text-[#F5F2EB]/85 max-w-xl">
-              Whether you are considering dimensional balayage, refreshing your curls or planning
-              bridal styling in Townsville, begin with a calm consultation enquiry or speak
-              directly with the salon on {SALON_INFO.phone.display}.
+              Looking for balayage, a colour refresh, curl shaping or bridal styling in Townsville?
+              Send an appointment enquiry or call the salon on {SALON_INFO.phone.display}.
             </p>
           </div>
 

@@ -249,8 +249,8 @@ export default function LocationSection({ onOpenEnquiry }) {
               </div>
 
               <div className="pt-4 flex flex-wrap items-center justify-between gap-2 text-xs text-[#5F6256]">
+                <span>Illustrative location map · Not to scale</span>
                 <span>{SALON_INFO.address.region}</span>
-                <span>{SALON_INFO.rating.score} ★ ({SALON_INFO.rating.reviewCount} Google reviews)</span>
               </div>
             </div>
           </div>

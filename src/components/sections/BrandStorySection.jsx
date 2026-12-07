@@ -38,17 +38,13 @@ export default function BrandStorySection({ onOpenEnquiry }) {
 
             <div className="space-y-5 text-[1rem] leading-[1.78] text-[#F5F2EB]/82 max-w-xl">
               <p>
-                {SALON_INFO.name}—formerly known to locals as {SALON_INFO.formerName}—is a quiet
-                space in Railway Estate built around unhurried conversation and considered craft.
+                {SALON_INFO.name}—formerly known locally as {SALON_INFO.formerName}—is a boutique
+                hair and beauty salon in Railway Estate built around unhurried, personal care.
               </p>
               <p>
-                Rather than rushing through trend cycles, every appointment starts with listening:
-                how your hair naturally falls, how your skin responds, and how you want to feel
-                long after you step back into Townsville sunlight.
-              </p>
-              <p className="text-[#CEC0AC]">
-                Personal identity isn&apos;t added on—it&apos;s brought forward in the finest
-                details.
+                Every appointment starts with a clear consultation: how your hair naturally sits,
+                what suits your features, and a finish that stays easy to wear at home in
+                Townsville.
               </p>
             </div>
 
@@ -58,17 +54,15 @@ export default function BrandStorySection({ onOpenEnquiry }) {
                   Continuity
                 </p>
                 <p className="text-sm text-[#F5F2EB]/90 mt-1.5 leading-relaxed">
-                  Evolving from {SALON_INFO.formerName} with the same neighbourhood warmth in
-                  Railway Estate.
+                  Evolving from {SALON_INFO.formerName} in Railway Estate, Townsville.
                 </p>
               </div>
               <div>
                 <p className="text-[0.68rem] tracking-[0.2em] uppercase text-[#CEC0AC]">
-                  Reputation
+                  Approach
                 </p>
                 <p className="text-sm text-[#F5F2EB]/90 mt-1.5 leading-relaxed">
-                  {SALON_INFO.rating.score} out of {SALON_INFO.rating.scale} stars across{' '}
-                  {SALON_INFO.rating.reviewCount} {SALON_INFO.rating.source}.
+                  Calm, one-on-one appointments tailored to your hair and personal style.
                 </p>
               </div>
             </div>

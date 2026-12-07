@@ -25,9 +25,8 @@ export default function ServicesSection({ onEnquireService }) {
 
           <div className="lg:col-span-6 lg:col-start-7 flex items-end">
             <p className="text-[0.975rem] leading-[1.7] text-[#43463C] max-w-xl">
-              Six focused rituals spanning dimensional colour, natural curl shaping, effortless
-              styling and calm skin care—each tailored around your texture, schedule and sense of
-              self.
+              Six core services covering colour, natural curls, styling and body waxing—tailored
+              to your hair, skin and routine.
             </p>
           </div>
         </div>

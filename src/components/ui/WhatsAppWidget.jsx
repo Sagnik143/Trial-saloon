@@ -76,8 +76,8 @@ export default function WhatsAppWidget({ isOpen, onToggle, onOpenFullModal }) {
 
           <div className="p-5 space-y-4">
             <p className="text-xs leading-relaxed text-[#43463C]">
-              Prepare a quick message for {SALON_INFO.name}. Direct WhatsApp routing activates once
-              the registered salon number is connected.
+              Draft an appointment enquiry for {SALON_INFO.name}. Direct WhatsApp messaging is
+              ready to activate once the salon number is confirmed.
             </p>
 
             <div>

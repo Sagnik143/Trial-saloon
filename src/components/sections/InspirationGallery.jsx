@@ -5,7 +5,7 @@ export default function InspirationGallery() {
 
   return (
     <section
-      id="our-work"
+      id="gallery"
       className="bg-[#FAF8F4] py-20 sm:py-24 lg:py-32 border-b border-[#CEC0AC]/70"
     >
       <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
@@ -13,7 +13,7 @@ export default function InspirationGallery() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 pb-12 sm:pb-16 border-b border-[#CEC0AC]">
           <div className="lg:col-span-6">
             <p className="text-[0.72rem] tracking-[0.22em] uppercase text-[#656D55] mb-3">
-              Visual Inspiration
+              Gallery
             </p>
             <h2 className="font-editorial text-[clamp(2.35rem,4.5vw,3.8rem)] leading-[1.02] tracking-[-0.02em] font-normal text-[#242620]">
               Texture, tone &amp; <span className="italic font-light">quiet movement.</span>
@@ -22,11 +22,10 @@ export default function InspirationGallery() {
 
           <div className="lg:col-span-5 lg:col-start-8 flex flex-col justify-end space-y-2">
             <p className="text-[0.95rem] leading-[1.68] text-[#43463C]">
-              A curated lookbook of colour dimension, lived-in balayage, natural curls and modern
-              occasion silhouettes.
+              A curated gallery of colour, balayage, natural curls, blowouts and bridal hair.
             </p>
             <p className="text-xs tracking-[0.04em] text-[#5F6256]">
-              Curated styling inspiration for this brand presentation.
+              Styling inspiration only, not verified salon client work.
             </p>
           </div>
         </div>

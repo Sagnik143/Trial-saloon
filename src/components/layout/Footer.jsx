@@ -13,12 +13,11 @@ export default function Footer({ onOpenEnquiry }) {
               <BrandWordmark variant="light" size="lg" />
             </a>
             <p className="text-sm text-[#CEC0AC] max-w-sm leading-relaxed">
-              {SALON_INFO.tagline}. Thoughtful hair colour, effortless texture and calm beauty rituals
-              in Railway Estate, Townsville.
+              {SALON_INFO.tagline}. Hairdressing and beauty salon in Railway Estate, Townsville.
             </p>
             <p className="text-xs text-[#CEC0AC]/75 tracking-[0.04em]">
-              Formerly known as {SALON_INFO.formerName} · {SALON_INFO.rating.score} ★ from{' '}
-              {SALON_INFO.rating.reviewCount} {SALON_INFO.rating.source}
+              Formerly {SALON_INFO.formerName} · {SALON_INFO.rating.score} ★ ({SALON_INFO.rating.reviewCount}{' '}
+              {SALON_INFO.rating.source})
             </p>
           </div>
 
