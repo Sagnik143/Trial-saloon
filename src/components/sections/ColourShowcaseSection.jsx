@@ -1,5 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
+import { gsap, prefersReducedMotion } from '../../utils/motion';
 
 const COLOUR_DIRECTIONS = [
   {
@@ -42,10 +43,34 @@ const COLOUR_DIRECTIONS = [
 
 export default function ColourShowcaseSection({ onEnquireService }) {
   const [selectedId, setSelectedId] = useState(COLOUR_DIRECTIONS[0].id);
+  const sectionRef = useRef(null);
   const current = COLOUR_DIRECTIONS.find((d) => d.id === selectedId) || COLOUR_DIRECTIONS[0];
 
+  useEffect(() => {
+    if (prefersReducedMotion()) return undefined;
+    const ctx = gsap.context(() => {
+      gsap.from('.colour-reveal', {
+        y: 22,
+        opacity: 0,
+        duration: 0.68,
+        stagger: 0.08,
+        ease: 'power3.out',
+        immediateRender: false,
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: 'top 78%',
+          once: true,
+        },
+      });
+    }, sectionRef);
+    return () => ctx.revert();
+  }, []);
+
   return (
-    <section className="bg-[#F6F1E8] text-[#171714] py-20 sm:py-24 lg:py-28 border-t border-[#B39B83]/40">
+    <section
+      ref={sectionRef}
+      className="bg-[#FFFDF9] text-[#171714] py-20 sm:py-24 lg:py-28 border-t border-[#B39B83]/40"
+    >
       <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           {/* Interactive Selector Column */}

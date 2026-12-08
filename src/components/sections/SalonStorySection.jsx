@@ -51,6 +51,7 @@ export default function SalonStorySection({ onOpenEnquiry }) {
   return (
     <section
       ref={sectionRef}
+      id="about"
       className="bg-[#171714] text-[#F6F1E8] py-20 sm:py-24 lg:py-32"
     >
       <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">

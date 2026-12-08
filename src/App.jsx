@@ -2,7 +2,6 @@ import { useState } from 'react';
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
 import HeroSection from './components/sections/HeroSection';
-import EditorialIntroSection from './components/sections/EditorialIntroSection';
 import SignatureServicesCarousel from './components/sections/SignatureServicesCarousel';
 import ColourShowcaseSection from './components/sections/ColourShowcaseSection';
 import SignatureMomentSection from './components/sections/SignatureMomentSection';
@@ -31,7 +30,6 @@ export default function App() {
 
       <main className="flex-1">
         <HeroSection onOpenEnquiry={openEnquiry} />
-        <EditorialIntroSection />
         <SignatureServicesCarousel onEnquireService={openEnquiry} />
         <ColourShowcaseSection onEnquireService={openEnquiry} />
         <SignatureMomentSection />

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ChevronLeft, ChevronRight, Expand, X } from 'lucide-react';
+import { ArrowUpRight, ChevronLeft, ChevronRight, Expand, X } from 'lucide-react';
 import { INSPIRATION_GALLERY } from '../../data/salon';
 import { gsap, prefersReducedMotion } from '../../utils/motion';
 
@@ -11,11 +11,11 @@ export default function InspirationGallery() {
   useEffect(() => {
     if (prefersReducedMotion()) return undefined;
     const ctx = gsap.context(() => {
-      gsap.from('.lookbook-card', {
-        y: 26,
+      gsap.from('.lookbook-reveal', {
+        y: 24,
         opacity: 0,
         duration: 0.72,
-        stagger: 0.1,
+        stagger: 0.09,
         ease: 'power3.out',
         immediateRender: false,
         scrollTrigger: {
@@ -51,85 +51,209 @@ export default function InspirationGallery() {
 
   const activePhoto = lightboxIndex !== null ? INSPIRATION_GALLERY[lightboxIndex] : null;
 
-  const renderFigure = (item, idx, aspectClass, extraClass = '') => (
-    <figure key={item.id} className={`lookbook-card group ${extraClass}`}>
-      <div className={`editorial-image-wrap relative ${aspectClass}`}>
-        <img
-          src={item.image}
-          alt={item.alt}
-          className="w-full h-full object-cover object-[50%_24%]"
-          loading="lazy"
-        />
-        <button
-          type="button"
-          onClick={() => setLightboxIndex(idx)}
-          aria-label={`Inspect ${item.title}`}
-          className="absolute bottom-3 right-3 w-10 h-10 bg-[#171714]/80 text-[#F6F1E8] inline-flex items-center justify-center opacity-100 sm:opacity-0 sm:group-hover:opacity-100 focus-visible:opacity-100 transition-opacity duration-200 cursor-pointer hover:bg-[#682C3B]"
-        >
-          <Expand className="w-4 h-4" />
-        </button>
-      </div>
-      <figcaption className="mt-3 pt-2.5 border-t border-[#B39B83]/45 flex items-baseline justify-between gap-4">
-        <span className="font-editorial text-xl text-[#171714]">{item.title}</span>
-        <span className="text-xs text-[#55524B] text-right">{item.caption}</span>
-      </figcaption>
-    </figure>
-  );
-
   return (
     <section
       ref={sectionRef}
       id="gallery"
-      className="bg-[#FFFDF9] text-[#171714] py-20 sm:py-24 lg:py-32"
+      className="bg-[#F6F1E8] text-[#171714] py-20 sm:py-24 lg:py-32"
     >
       <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
-        {/* Header */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 pb-12 sm:pb-16 border-b border-[#B39B83]/45 items-end">
-          <div className="lg:col-span-6">
-            <p className="text-[0.72rem] tracking-[0.24em] uppercase text-[#682C3B] font-medium mb-3">
-              Editorial Lookbook
+        {/* Mobile Touch-Friendly Horizontal Swipe Gallery */}
+        <div className="md:hidden space-y-6">
+          <div className="space-y-2">
+            <p className="text-[0.72rem] tracking-[0.26em] uppercase text-[#682C3B] font-medium">
+              STYLING INSPIRATION
             </p>
-            <h2 className="font-editorial text-[clamp(2.4rem,4.6vw,3.9rem)] leading-[1.0] tracking-[-0.025em] font-normal">
-              Texture, tone &amp; <span className="italic font-light text-[#682C3B]">detail.</span>
+            <h2 className="font-editorial text-[2.45rem] leading-[1.0] tracking-[-0.025em] font-normal">
+              The <span className="italic font-light text-[#682C3B]">Lookbook</span>
             </h2>
-          </div>
-
-          <div className="lg:col-span-5 lg:col-start-8 space-y-1.5">
-            <p className="text-[0.95rem] leading-[1.68] text-[#2F2D28]">
-              A curated collection of dimensional colour, balayage, natural curls, polished
-              blowouts and bridal hair.
-            </p>
             <p className="text-xs text-[#55524B]">
               Styling inspiration only, not verified salon client work.
             </p>
           </div>
+
+          <div className="flex gap-4 overflow-x-auto snap-x snap-mandatory no-scrollbar -mx-5 px-5 pb-2">
+            {INSPIRATION_GALLERY.map((item, idx) => (
+              <figure key={item.id} className="shrink-0 w-[76vw] snap-start group">
+                <div className="editorial-image-wrap relative aspect-[3/4]">
+                  <img
+                    src={item.image}
+                    alt={item.alt}
+                    className="w-full h-full object-cover object-[50%_24%]"
+                    loading="lazy"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setLightboxIndex(idx)}
+                    aria-label={`Open ${item.title} in lightbox`}
+                    className="absolute bottom-3 right-3 w-10 h-10 bg-[#171714]/85 text-[#FFFDF9] inline-flex items-center justify-center cursor-pointer"
+                  >
+                    <Expand className="w-4 h-4" />
+                  </button>
+                </div>
+                <figcaption className="mt-2.5 pt-2 border-t border-[#B39B83]/45 flex items-baseline justify-between gap-2">
+                  <span className="font-editorial text-lg text-[#171714]">{item.title}</span>
+                  <span className="text-xs text-[#55524B]">0{idx + 1}</span>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
         </div>
 
-        {/* Asymmetric Magazine Lookbook */}
-        <div className="pt-12 sm:pt-16 space-y-12 lg:space-y-16">
-          {/* Spread 1 */}
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-10 items-start">
-            {renderFigure(colour, 0, 'aspect-[3/4]', 'md:col-span-5')}
+        {/* Desktop Asymmetric Magazine Lookbook Composition */}
+        <div className="hidden md:grid md:grid-cols-12 gap-7 lg:gap-9 items-stretch">
+          {/* Left Column: Title + Dominant Balayage Portrait */}
+          <div className="md:col-span-5 flex flex-col justify-between gap-8">
+            <div className="lookbook-reveal space-y-2.5">
+              <p className="text-[0.72rem] tracking-[0.26em] uppercase text-[#682C3B] font-medium">
+                STYLING INSPIRATION
+              </p>
+              <h2 className="font-editorial text-[clamp(2.6rem,4.5vw,3.9rem)] leading-[0.98] tracking-[-0.025em] font-normal">
+                The <span className="italic font-light text-[#682C3B]">Lookbook</span>
+              </h2>
+              <p className="text-xs text-[#55524B] max-w-xs leading-relaxed">
+                Curated colour, curls, blowouts and bridal styling inspiration—not verified salon
+                client work.
+              </p>
+            </div>
 
-            <div className="md:col-span-7 grid grid-cols-1 sm:grid-cols-12 gap-8 md:pt-12">
-              {renderFigure(balayage, 1, 'aspect-[16/10]', 'sm:col-span-12')}
-              {renderFigure(curly, 2, 'aspect-square', 'sm:col-span-7 sm:col-start-6')}
+            <figure className="lookbook-reveal group relative">
+              <div className="editorial-image-wrap aspect-[4/5] relative">
+                <img
+                  src={balayage.image}
+                  alt={balayage.alt}
+                  className="w-full h-full object-cover object-[50%_22%]"
+                  loading="lazy"
+                />
+                <button
+                  type="button"
+                  onClick={() => setLightboxIndex(1)}
+                  aria-label={`Inspect ${balayage.title}`}
+                  className="absolute bottom-4 right-4 w-11 h-11 bg-[#FFFDF9] text-[#171714] inline-flex items-center justify-center hover:bg-[#682C3B] hover:text-[#FFFDF9] transition-colors cursor-pointer"
+                >
+                  <ArrowUpRight className="w-4 h-4" />
+                </button>
+              </div>
+              <figcaption className="mt-3 pt-2 border-t border-[#B39B83]/45 flex items-baseline justify-between gap-4">
+                <span className="font-editorial text-xl text-[#171714]">{balayage.title}</span>
+                <span className="text-xs text-[#55524B]">{balayage.caption}</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          {/* Middle Column: Stacked Curly + Bridal + Colour Spread */}
+          <div className="md:col-span-4 flex flex-col justify-between gap-7">
+            <figure className="lookbook-reveal group">
+              <div className="editorial-image-wrap aspect-[4/3] relative">
+                <img
+                  src={curly.image}
+                  alt={curly.alt}
+                  className="w-full h-full object-cover object-[50%_20%]"
+                  loading="lazy"
+                />
+                <button
+                  type="button"
+                  onClick={() => setLightboxIndex(2)}
+                  aria-label={`Inspect ${curly.title}`}
+                  className="absolute bottom-3 right-3 w-10 h-10 bg-[#171714]/80 text-[#FFFDF9] inline-flex items-center justify-center opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity cursor-pointer hover:bg-[#682C3B]"
+                >
+                  <Expand className="w-4 h-4" />
+                </button>
+              </div>
+              <figcaption className="mt-2.5 flex items-baseline justify-between gap-3">
+                <span className="font-editorial text-lg text-[#171714]">{curly.title}</span>
+                <span className="text-xs text-[#55524B]">03</span>
+              </figcaption>
+            </figure>
+
+            <figure className="lookbook-reveal group">
+              <div className="editorial-image-wrap aspect-[4/3] relative">
+                <img
+                  src={bridal.image}
+                  alt={bridal.alt}
+                  className="w-full h-full object-cover"
+                  loading="lazy"
+                />
+                <button
+                  type="button"
+                  onClick={() => setLightboxIndex(4)}
+                  aria-label={`Inspect ${bridal.title}`}
+                  className="absolute bottom-3 right-3 w-10 h-10 bg-[#171714]/80 text-[#FFFDF9] inline-flex items-center justify-center opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity cursor-pointer hover:bg-[#682C3B]"
+                >
+                  <Expand className="w-4 h-4" />
+                </button>
+              </div>
+              <figcaption className="mt-2.5 flex items-baseline justify-between gap-3">
+                <span className="font-editorial text-lg text-[#171714]">{bridal.title}</span>
+                <span className="text-xs text-[#55524B]">05</span>
+              </figcaption>
+            </figure>
+
+            <div className="lookbook-reveal pt-3 border-t border-[#B39B83]/45 flex items-center justify-between gap-4">
+              <button
+                type="button"
+                onClick={() => setLightboxIndex(0)}
+                className="editorial-link text-xs tracking-[0.14em] uppercase font-medium text-[#171714] hover:text-[#682C3B] cursor-pointer"
+              >
+                <span>View all {INSPIRATION_GALLERY.length} looks</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </button>
+              <span className="text-xs text-[#55524B]">01 — 06</span>
             </div>
           </div>
 
-          {/* Spread 2 */}
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-10 items-end">
-            <div className="md:col-span-7 grid grid-cols-1 sm:grid-cols-12 gap-8 order-2 md:order-1 items-start">
-              {renderFigure(detail, 5, 'aspect-[4/5]', 'sm:col-span-6')}
-              {renderFigure(bridal, 4, 'aspect-[4/3]', 'sm:col-span-6 sm:mt-14')}
-            </div>
+          {/* Right Column: Tall Colour & Texture Plate */}
+          <div className="md:col-span-3 flex flex-col justify-between gap-7 md:pt-10">
+            <figure className="lookbook-reveal group">
+              <div className="editorial-image-wrap aspect-[3/4] relative">
+                <img
+                  src={detail.image}
+                  alt={detail.alt}
+                  className="w-full h-full object-cover"
+                  loading="lazy"
+                />
+                <button
+                  type="button"
+                  onClick={() => setLightboxIndex(5)}
+                  aria-label={`Inspect ${detail.title}`}
+                  className="absolute bottom-3 right-3 w-10 h-10 bg-[#FFFDF9] text-[#171714] inline-flex items-center justify-center hover:bg-[#682C3B] hover:text-[#FFFDF9] transition-colors cursor-pointer"
+                >
+                  <ArrowUpRight className="w-4 h-4" />
+                </button>
+              </div>
+              <figcaption className="mt-2.5 flex items-baseline justify-between gap-3">
+                <span className="font-editorial text-lg text-[#171714]">{detail.title}</span>
+                <span className="text-xs text-[#55524B]">06</span>
+              </figcaption>
+            </figure>
 
-            {renderFigure(blowout, 3, 'aspect-[3/4]', 'md:col-span-5 order-1 md:order-2')}
+            <figure className="lookbook-reveal group">
+              <div className="editorial-image-wrap aspect-square relative">
+                <img
+                  src={blowout.image}
+                  alt={blowout.alt}
+                  className="w-full h-full object-cover"
+                  loading="lazy"
+                />
+                <button
+                  type="button"
+                  onClick={() => setLightboxIndex(3)}
+                  aria-label={`Inspect ${blowout.title}`}
+                  className="absolute bottom-3 right-3 w-10 h-10 bg-[#171714]/80 text-[#FFFDF9] inline-flex items-center justify-center opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity cursor-pointer hover:bg-[#682C3B]"
+                >
+                  <Expand className="w-4 h-4" />
+                </button>
+              </div>
+              <figcaption className="mt-2.5 flex items-baseline justify-between gap-3">
+                <span className="font-editorial text-lg text-[#171714]">{blowout.title}</span>
+                <span className="text-xs text-[#55524B]">04</span>
+              </figcaption>
+            </figure>
           </div>
         </div>
       </div>
 
-      {/* Lightbox Modal */}
+      {/* Lightbox Modal (browses all 6 including dimensional colour) */}
       {activePhoto && (
         <div
           role="dialog"
@@ -162,7 +286,8 @@ export default function InspirationGallery() {
               <div>
                 <p className="font-editorial text-2xl">{activePhoto.title}</p>
                 <p className="text-xs text-[#B39B83] mt-0.5">
-                  {activePhoto.caption} · Styling inspiration
+                  {activePhoto.caption} · Styling inspiration (0{lightboxIndex + 1} / 0
+                  {INSPIRATION_GALLERY.length})
                 </p>
               </div>
               <div className="flex items-center gap-2 shrink-0">
