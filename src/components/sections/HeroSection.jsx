@@ -1,118 +1,190 @@
-import { ArrowDownRight, ArrowUpRight, MapPin, Star } from 'lucide-react';
+import { useEffect, useRef } from 'react';
+import { ArrowDown, ArrowUpRight, MapPin, Star } from 'lucide-react';
 import { SALON_INFO } from '../../data/salon';
+import { gsap, prefersReducedMotion } from '../../utils/motion';
 
 export default function HeroSection({ onOpenEnquiry }) {
+  const sectionRef = useRef(null);
+  const portraitRef = useRef(null);
+
+  useEffect(() => {
+    if (prefersReducedMotion()) return undefined;
+
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+
+      tl.fromTo(
+        '.hero-image-frame',
+        { scale: 1.06 },
+        { scale: 1, duration: 1.15 },
+        0
+      )
+        .from(
+          '.hero-line',
+          { yPercent: 105, opacity: 0, duration: 0.72, stagger: 0.1 },
+          0.16
+        )
+        .from(
+          '.hero-fade',
+          { y: 16, opacity: 0, duration: 0.62, stagger: 0.08 },
+          0.42
+        );
+
+      const mm = gsap.matchMedia();
+      mm.add('(min-width: 1024px)', () => {
+        if (!portraitRef.current || !sectionRef.current) return;
+        gsap.to(portraitRef.current, {
+          yPercent: 8,
+          scale: 1.04,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top top',
+            end: 'bottom top',
+            scrub: true,
+          },
+        });
+      });
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
     <section
+      ref={sectionRef}
       id="home"
-      className="relative bg-[#F5F2EB] pt-6 pb-16 sm:pt-10 sm:pb-20 lg:pt-12 lg:pb-24 overflow-hidden"
+      className="relative bg-[#171714] text-[#F6F1E8] min-h-[92svh] lg:min-h-[96svh] flex flex-col justify-end overflow-hidden pt-20 lg:pt-24"
     >
-      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          {/* Editorial Copy Column */}
-          <div className="lg:col-span-5 flex flex-col justify-between space-y-8 lg:py-4">
-            <div className="space-y-6 sm:space-y-7">
-              <div className="flex items-center gap-3 text-[0.72rem] tracking-[0.22em] uppercase text-[#5F6256]">
-                <MapPin className="w-3.5 h-3.5 text-[#656D55] shrink-0" aria-hidden="true" />
+      {/* Desktop Full-Bleed Asymmetric Portrait */}
+      <div className="hidden lg:block absolute inset-y-0 right-0 w-[62%] overflow-hidden pointer-events-none">
+        <img
+          ref={portraitRef}
+          src="/images/hero-editorial.webp"
+          alt="Editorial hair portrait in warm neutral tones for ID Hair and Beauty"
+          className="hero-image-frame w-full h-full object-cover object-[50%_22%]"
+          loading="eager"
+          fetchPriority="high"
+        />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'linear-gradient(90deg, #171714 0%, rgba(23,23,20,0.84) 24%, rgba(23,23,20,0.28) 60%, rgba(23,23,20,0.18) 100%)',
+          }}
+        />
+        <div
+          className="absolute inset-x-0 bottom-0 h-40"
+          style={{
+            background: 'linear-gradient(to top, rgba(23,23,20,0.85), transparent)',
+          }}
+        />
+      </div>
+
+      {/* Main Content Container */}
+      <div className="relative z-10 max-w-[1440px] w-full mx-auto px-5 sm:px-8 lg:px-12 pb-10 sm:pb-14 lg:pb-16 pt-6 lg:pt-12">
+        {/* Mobile Editorial Portrait */}
+        <div className="lg:hidden mb-7 relative">
+          <div className="aspect-[4/5] max-h-[46svh] w-full overflow-hidden bg-[#24231F]">
+            <img
+              src="/images/hero-editorial.webp"
+              alt="Editorial hair portrait in warm neutral tones for ID Hair and Beauty"
+              className="hero-image-frame w-full h-full object-cover object-[50%_20%]"
+              loading="eager"
+              fetchPriority="high"
+            />
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-end">
+          {/* Primary Editorial Typography & Actions */}
+          <div className="lg:col-span-7 space-y-6 sm:space-y-7">
+            <div className="hero-fade flex flex-wrap items-center gap-x-4 gap-y-2 text-[0.72rem] tracking-[0.22em] uppercase text-[#B39B83]">
+              <span className="inline-flex items-center gap-2">
+                <MapPin className="w-3.5 h-3.5 text-[#B39B83]" aria-hidden="true" />
                 <span>{SALON_INFO.address.suburb} · {SALON_INFO.address.region}</span>
-              </div>
-
-              <h1 className="font-editorial text-[clamp(2.9rem,6.2vw,5.4rem)] leading-[0.95] tracking-[-0.025em] font-normal text-[#242620]">
-                Hair that feels
-                <br />
-                <span className="italic font-light text-[#4E5541]">like you.</span>
-              </h1>
-
-              <p className="text-[1rem] sm:text-[1.0625rem] leading-[1.68] text-[#43463C] max-w-[38ch]">
-                Thoughtful colour, effortless styling and beauty that feels personal.
-              </p>
-
-              <div className="flex flex-wrap items-center gap-4 sm:gap-6 pt-2">
-                <button
-                  type="button"
-                  onClick={() => onOpenEnquiry()}
-                  className="inline-flex items-center gap-3 bg-[#242620] text-[#F5F2EB] px-7 py-4 text-[0.8125rem] font-medium tracking-[0.06em] uppercase hover:bg-[#4E5541] transition-colors duration-300 cursor-pointer group"
-                >
-                  <span>Enquire now</span>
-                  <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </button>
-
-                <a
-                  href="#services"
-                  className="editorial-link text-[0.875rem] font-medium text-[#242620] py-2 group"
-                >
-                  <span>Explore the service edit</span>
-                  <ArrowDownRight className="w-4 h-4 text-[#656D55] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
-                </a>
-              </div>
+              </span>
+              <span className="hidden sm:inline text-[#B39B83]/40">|</span>
+              <span className="text-[#F6F1E8]/80">Formerly {SALON_INFO.formerName}</span>
             </div>
 
-            {/* Integrated Trust & Salon Anchor */}
-            <div className="pt-7 border-t border-[#CEC0AC] grid grid-cols-2 gap-6 max-w-md">
-              <div>
-                <div className="flex items-center gap-1.5 text-[#242620]">
-                  <span className="font-editorial text-[1.65rem] leading-none font-medium">
-                    {SALON_INFO.rating.score}
-                  </span>
-                  <div className="flex items-center gap-0.5 text-[#656D55]" aria-label="5 out of 5 stars">
-                    {Array.from({ length: 5 }).map((_, i) => (
-                      <Star key={i} className="w-3.5 h-3.5 fill-current" aria-hidden="true" />
-                    ))}
-                  </div>
-                </div>
-                <p className="text-xs text-[#5F6256] mt-1.5 tracking-[0.02em]">
-                  {SALON_INFO.rating.reviewCount} {SALON_INFO.rating.source}
-                </p>
-              </div>
+            <h1 className="font-editorial text-[clamp(2.85rem,6.8vw,6.15rem)] leading-[0.94] tracking-[-0.025em] font-normal text-[#FFFDF9]">
+              <span className="line-mask">
+                <span className="hero-line block">Beautifully,</span>
+              </span>
+              <span className="line-mask">
+                <span className="hero-line block">unapologetically</span>
+              </span>
+              <span className="line-mask">
+                <span className="hero-line block italic font-light text-[#B39B83]">you.</span>
+              </span>
+            </h1>
 
-              <div className="border-l border-[#CEC0AC] pl-6">
-                <p className="text-xs uppercase tracking-[0.16em] text-[#5F6256]">Studio</p>
-                <p className="text-sm text-[#242620] font-medium mt-1 leading-snug">
-                  {SALON_INFO.address.street}
-                </p>
-                <p className="text-xs text-[#5F6256] mt-0.5">{SALON_INFO.hours.confirmedNote}</p>
-              </div>
+            <p className="hero-fade text-[0.98rem] sm:text-[1.0625rem] leading-[1.68] text-[#F6F1E8]/85 max-w-[40ch]">
+              Thoughtful colour, natural curls and effortless styling—tailored around how you wear
+              your hair every day.
+            </p>
+
+            <div className="hero-fade flex flex-wrap items-center gap-4 sm:gap-7 pt-1">
+              <button
+                type="button"
+                onClick={() => onOpenEnquiry()}
+                className="inline-flex items-center gap-3 bg-[#682C3B] text-[#FFFDF9] px-7 py-4 text-[0.8rem] font-medium tracking-[0.08em] uppercase hover:bg-[#FFFDF9] hover:text-[#171714] transition-colors duration-300 cursor-pointer group"
+              >
+                <span>Book an Appointment</span>
+                <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </button>
+
+              <a
+                href="#services"
+                className="editorial-link text-[0.85rem] font-medium tracking-[0.04em] text-[#F6F1E8] py-2"
+              >
+                <span>Explore services</span>
+              </a>
             </div>
           </div>
 
-          {/* Asymmetric Editorial Photography Composition */}
-          <div className="lg:col-span-7 relative">
-            <div className="grid grid-cols-12 gap-4 items-end">
-              {/* Inset Texture Detail (Desktop overlap / tablet pair) */}
-              <div className="hidden sm:block sm:col-span-4 lg:col-span-4 lg:-mr-10 lg:mb-10 relative z-10">
-                <div className="bg-[#F5F2EB] p-2 sm:p-2.5 border border-[#CEC0AC]/60">
-                  <div className="editorial-image-wrap aspect-[4/5]">
-                    <img
-                      src="/images/hero-detail.webp"
-                      alt="Close-up of sunlit, healthy textured hair resting over natural linen"
-                      className="w-full h-full object-cover"
-                      loading="eager"
-                    />
+          {/* Right Inset Detail Plate + Trust + Scroll Discovery */}
+          <div className="lg:col-span-5 flex flex-col lg:items-end justify-end gap-6">
+            <div className="hero-fade hidden lg:block w-52 bg-[#1F1E1A] border border-[#B39B83]/30 p-2">
+              <div className="editorial-image-wrap aspect-[4/5]">
+                <img
+                  src="/images/hero-detail.webp"
+                  alt="Close-up of healthy sunlit hair strands"
+                  className="w-full h-full object-cover"
+                  loading="eager"
+                />
+              </div>
+              <div className="pt-2 px-1 flex items-center justify-between text-[0.65rem] tracking-[0.18em] uppercase text-[#B39B83]">
+                <span>{SALON_INFO.tagline}</span>
+                <span>01</span>
+              </div>
+            </div>
+
+            <div className="hero-fade w-full lg:w-auto flex items-center justify-between lg:justify-end gap-8 pt-5 border-t border-[#F6F1E8]/15">
+              <div className="flex items-center gap-3">
+                <span className="font-editorial text-2xl text-[#FFFDF9] leading-none">
+                  {SALON_INFO.rating.score}
+                </span>
+                <div>
+                  <div className="flex items-center gap-0.5 text-[#B39B83]" aria-label="5 out of 5 stars">
+                    {Array.from({ length: 5 }).map((_, i) => (
+                      <Star key={i} className="w-3 h-3 fill-current" aria-hidden="true" />
+                    ))}
                   </div>
-                  <div className="pt-2.5 pb-1 px-1 flex items-center justify-between text-[0.68rem] tracking-[0.16em] uppercase text-[#5F6256]">
-                    <span>{SALON_INFO.tagline}</span>
-                    <span>01</span>
-                  </div>
+                  <p className="text-[0.72rem] text-[#F6F1E8]/75 mt-0.5">
+                    {SALON_INFO.rating.reviewCount} {SALON_INFO.rating.source}
+                  </p>
                 </div>
               </div>
 
-              {/* Primary Editorial Portrait */}
-              <div className="col-span-12 sm:col-span-8 lg:col-span-8">
-                <div className="editorial-image-wrap aspect-[4/5] sm:aspect-[3/4] max-h-[680px] w-full">
-                  <img
-                    src="/images/hero-editorial.webp"
-                    alt="Editorial beauty portrait with luminous sun-kissed balayage waves in warm Townsville light"
-                    className="w-full h-full object-cover object-top"
-                    loading="eager"
-                  />
-                </div>
-                <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-[#5F6256] lg:pr-16">
-                  <span>Hairdressing &amp; Beauty · {SALON_INFO.name}</span>
-                  <span className="italic font-editorial text-sm text-[#43463C]">
-                    Formerly {SALON_INFO.formerName}
-                  </span>
-                </div>
-              </div>
+              <a
+                href="#about"
+                className="inline-flex items-center gap-2 text-[0.7rem] tracking-[0.2em] uppercase text-[#B39B83] hover:text-[#FFFDF9] transition-colors lg:pr-14"
+              >
+                <span>Scroll</span>
+                <ArrowDown className="w-3.5 h-3.5" />
+              </a>
             </div>
           </div>
         </div>

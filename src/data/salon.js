@@ -1,9 +1,9 @@
 export const SALON_INFO = {
   name: 'ID Hair and Beauty',
   formerName: 'IB Hair',
-  wordmarkPrimary: 'id.',
+  wordmarkPrimary: 'ID',
   wordmarkSecondary: 'HAIR & BEAUTY',
-  tagline: 'Identity in Every Detail',
+  tagline: 'Identity in Motion',
   industry: 'Hairdresser & Beauty Salon',
   address: {
     street: '7 Railway Ave',
@@ -25,14 +25,15 @@ export const SALON_INFO = {
     scale: '5',
     reviewCount: 157,
     source: 'Google reviews',
+    searchUrl:
+      'https://www.google.com/maps/search/?api=1&query=ID+Hair+and+Beauty+7+Railway+Ave+Railway+Estate+QLD+4810',
   },
   hours: {
     confirmedNote: 'Opens Wednesday at 9:00 AM',
     wednesdayOpen: '9:00 AM',
-    enquiryNote: 'Please call or send an appointment enquiry for current weekly availability.',
+    enquiryNote: 'Please call or send an enquiry to confirm weekly hours.',
   },
   whatsapp: {
-    // Configurable international number (without + or spaces) once confirmed for production activation
     configuredNumber: '',
     isActive: false,
     defaultMessage:
@@ -42,9 +43,10 @@ export const SALON_INFO = {
 
 export const NAV_LINKS = [
   { label: 'Home', href: '#home' },
-  { label: 'Services', href: '#services' },
   { label: 'About', href: '#about' },
+  { label: 'Services', href: '#services' },
   { label: 'Gallery', href: '#gallery' },
+  { label: 'Reviews', href: '#reviews' },
   { label: 'Contact', href: '#contact' },
 ];
 
@@ -53,67 +55,67 @@ export const SERVICES = [
     id: 'balayage',
     number: '01',
     name: 'Balayage',
-    subtitle: 'Sun-lit dimension & soft grow-out',
+    subtitle: 'Hand-painted colour & soft grow-out',
     description:
-      'Hand-painted colour tailored to your natural base and skin tone for soft, low-maintenance dimension.',
+      'Placed to suit your natural base, movement and skin tone for warm, low-maintenance dimension.',
     image: '/images/service-balayage.webp',
     imageAlt: 'Dimensional honey-blonde balayage waves in warm natural light',
-    focus: 'Custom hand-painted placement',
+    focus: 'Custom colour placement',
   },
   {
     id: 'hair-colouring',
     number: '02',
     name: 'Hair colouring',
-    subtitle: 'Rich tone, shine & coverage',
+    subtitle: 'Tone, depth & healthy shine',
     description:
-      'Tailored colour from rich brunettes and coppers to clean blondes, mixed to keep hair healthy and glossy.',
+      'From rich brunettes and coppers to clean blondes, mixed to protect hair condition and natural movement.',
     image: '/images/service-colour.webp',
     imageAlt: 'Glossy espresso and warm chestnut dimensional hair colouring',
-    focus: 'Tailored colour formulation',
+    focus: 'Tailored formulation',
   },
   {
-    id: 'curly-hair',
+    id: 'curly-hair-styling',
     number: '03',
-    name: 'Curly hair',
-    subtitle: 'Shape, hydration & natural texture',
+    name: 'Curly hair styling',
+    subtitle: 'Shape, hydration & natural curl',
     description:
-      'Cutting and styling shaped around your natural curl pattern for lasting definition in Queensland weather.',
+      'Cutting and styling worked around your natural curl pattern so hair holds shape easily in Townsville humidity.',
     image: '/images/service-curly.webp',
     imageAlt: 'Defined hydrated natural curls lit by soft afternoon sunlight',
-    focus: 'Curl-conscious shaping & care',
+    focus: 'Curl-conscious shaping',
   },
   {
     id: 'blow-dry',
     number: '04',
     name: 'Blow dry',
-    subtitle: 'Smooth volume & natural movement',
+    subtitle: 'Smooth volume & lasting movement',
     description:
-      'Weightless salon styling finished for soft shine, natural lift and easy movement.',
+      'Finished with round-brush work for soft shine, natural lift and polish that carries through your day.',
     image: '/images/service-blowdry.webp',
     imageAlt: 'Effortless polished salon blowout with soft natural volume',
-    focus: 'Soft finish & movement',
+    focus: 'Soft finish & lift',
   },
   {
     id: 'bridal-hair',
     number: '05',
     name: 'Bridal hair',
-    subtitle: 'Timeless wedding & event styling',
+    subtitle: 'Wedding & occasion styling',
     description:
-      'Clean, enduring bridal styling tailored to your dress, veil and personal style.',
+      'Modern, enduring bridal hair tailored around your dress, veil and how you feel most like yourself.',
     image: '/images/service-bridal.webp',
     imageAlt: 'Sculptural modern bridal updo with soft organic tendrils',
-    focus: 'Wedding & occasion styling',
+    focus: 'Bespoke bridal styling',
   },
   {
     id: 'body-waxing',
     number: '06',
     name: 'Body waxing',
-    subtitle: 'Gentle, attentive beauty care',
+    subtitle: 'Calm, attentive beauty care',
     description:
-      'Unhurried body waxing with a focus on skin comfort, hygiene and privacy.',
+      'Unhurried body waxing focused on skin comfort, hygiene and quiet privacy inside our Railway Estate studio.',
     image: '/images/service-waxing.webp',
-    imageAlt: 'Calm minimalist beauty ritual with warm travertine and soft linen',
-    focus: 'Comfort-focused skin care',
+    imageAlt: 'Calm minimalist beauty ritual with warm linen',
+    focus: 'Comfort-focused care',
   },
 ];
 
@@ -121,10 +123,9 @@ export const INSPIRATION_GALLERY = [
   {
     id: 'dimensional-colour',
     title: 'Dimensional hair colouring',
-    caption: 'Rich tonal reflection & natural shine',
+    caption: 'Rich tonal depth & natural shine',
     image: '/images/gallery-colour.webp',
     alt: 'Editorial portrait showcasing glossy dimensional brunette hair colouring',
-    aspect: 'tall',
   },
   {
     id: 'natural-balayage',
@@ -132,23 +133,13 @@ export const INSPIRATION_GALLERY = [
     caption: 'Warm, blended ribbons of light',
     image: '/images/gallery-balayage.webp',
     alt: 'Editorial styling inspiration showing seamless natural balayage waves',
-    aspect: 'landscape',
   },
   {
     id: 'curly-texture',
-    title: 'Curly hair',
+    title: 'Curly hair styling',
     caption: 'Weightless definition & bounce',
     image: '/images/gallery-curly.webp',
     alt: 'Editorial portrait celebrating natural curly hair texture',
-    aspect: 'square',
-  },
-  {
-    id: 'bridal-styling',
-    title: 'Bridal styling',
-    caption: 'Soft structure, modern restraint',
-    image: '/images/gallery-bridal.webp',
-    alt: 'Editorial bridal hair inspiration with an understated low chignon',
-    aspect: 'tall',
   },
   {
     id: 'polished-blowouts',
@@ -156,7 +147,13 @@ export const INSPIRATION_GALLERY = [
     caption: 'Effortless volume & movement',
     image: '/images/gallery-blowout.webp',
     alt: 'Editorial styling inspiration of a luminous polished blow dry',
-    aspect: 'square',
+  },
+  {
+    id: 'bridal-styling',
+    title: 'Bridal styling',
+    caption: 'Soft structure, modern restraint',
+    image: '/images/gallery-bridal.webp',
+    alt: 'Editorial bridal hair inspiration with an understated low chignon',
   },
   {
     id: 'hair-detail',
@@ -164,6 +161,5 @@ export const INSPIRATION_GALLERY = [
     caption: 'Softness caught in natural light',
     image: '/images/gallery-texture.webp',
     alt: 'Close-up editorial study of healthy sunlit hair texture',
-    aspect: 'landscape',
   },
 ];

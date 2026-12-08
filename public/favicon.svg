@@ -1,15 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" fill="#242620" />
+  <rect width="64" height="64" fill="#171714" />
+  <rect x="4" y="4" width="56" height="56" stroke="#682C3B" stroke-width="1.5" />
   <text
     x="32"
-    y="42"
+    y="41"
     text-anchor="middle"
     font-family="Georgia, 'Times New Roman', serif"
-    font-size="30"
+    font-size="27"
     font-style="italic"
-    letter-spacing="-1"
-    fill="#F5F2EB"
+    letter-spacing="1"
+    fill="#F6F1E8"
   >
-    id.
+    ID
   </text>
 </svg>
