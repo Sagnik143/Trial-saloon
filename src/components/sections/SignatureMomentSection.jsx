@@ -1,37 +1,37 @@
 import { useEffect, useRef } from 'react';
-import { SERVICES } from '../../data/salon';
 import { gsap, prefersReducedMotion } from '../../utils/motion';
 
 export default function SignatureMomentSection() {
   const sectionRef = useRef(null);
-  const trackRef = useRef(null);
+  const imageRef = useRef(null);
 
   useEffect(() => {
     if (prefersReducedMotion()) return undefined;
 
     const ctx = gsap.context(() => {
-      gsap.from('.moment-reveal', {
-        y: 28,
+      gsap.from('.moment-line', {
+        yPercent: 100,
         opacity: 0,
-        duration: 0.75,
-        stagger: 0.1,
+        duration: 0.8,
+        stagger: 0.12,
         ease: 'power3.out',
         immediateRender: false,
         scrollTrigger: {
           trigger: sectionRef.current,
-          start: 'top 78%',
+          start: 'top 76%',
           once: true,
         },
       });
 
       const mm = gsap.matchMedia();
-      mm.add('(min-width: 768px)', () => {
-        if (!trackRef.current) return;
+      mm.add('(min-width: 1024px)', () => {
+        if (!imageRef.current) return;
         gsap.fromTo(
-          trackRef.current,
-          { xPercent: 4 },
+          imageRef.current,
+          { scale: 1.12, yPercent: -5 },
           {
-            xPercent: -12,
+            scale: 1,
+            yPercent: 5,
             ease: 'none',
             scrollTrigger: {
               trigger: sectionRef.current,
@@ -50,46 +50,45 @@ export default function SignatureMomentSection() {
   return (
     <section
       ref={sectionRef}
-      aria-label="Identity in Motion editorial interlude"
-      className="bg-[#171714] text-[#F6F1E8] py-20 sm:py-24 lg:py-28 overflow-hidden border-y border-[#B39B83]/20"
+      aria-label="Confidence looks good on you editorial feature"
+      className="relative bg-[#171714] text-[#FFFDF9] py-24 sm:py-32 lg:py-40 overflow-hidden"
     >
-      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end pb-12 sm:pb-16 border-b border-[#F6F1E8]/12">
-          <div className="lg:col-span-8">
-            <p className="moment-reveal text-[0.7rem] tracking-[0.28em] uppercase text-[#B39B83] mb-4">
-              Identity in Motion
-            </p>
-            <h2 className="moment-reveal font-editorial text-[clamp(2.8rem,6.5vw,5.8rem)] leading-[0.94] tracking-[-0.025em] font-normal text-[#FFFDF9]">
-              Colour, texture and{' '}
-              <span className="italic font-light text-[#B39B83]">natural movement.</span>
-            </h2>
-          </div>
-
-          <div className="lg:col-span-4 lg:text-right">
-            <p className="moment-reveal text-sm text-[#F6F1E8]/75 leading-relaxed max-w-xs lg:ml-auto">
-              Shaped to suit your features and wear comfortably long after you leave the chair.
-            </p>
-          </div>
-        </div>
+      {/* Full-Width Atmospheric Hair Texture Backdrop */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <img
+          ref={imageRef}
+          src="/images/hero-detail.webp"
+          alt="Sunlit hair texture detail in warm golden light"
+          className="w-full h-full object-cover object-center opacity-45"
+          loading="lazy"
+        />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'linear-gradient(180deg, rgba(23,23,20,0.72) 0%, rgba(23,23,20,0.45) 50%, rgba(23,23,20,0.82) 100%)',
+          }}
+        />
       </div>
 
-      {/* Scroll-linked kinetic typographic ribbon */}
-      <div className="pt-10 sm:pt-12 overflow-hidden" aria-hidden="true">
-        <div
-          ref={trackRef}
-          className="flex items-center gap-8 sm:gap-12 whitespace-nowrap px-5 sm:px-12 will-change-transform"
-        >
-          {[...SERVICES, ...SERVICES].map((item, idx) => (
-            <span
-              key={`${item.id}-${idx}`}
-              className="inline-flex items-center gap-8 sm:gap-12"
-            >
-              <span className="font-editorial italic text-[clamp(1.75rem,3.4vw,3rem)] text-[#F6F1E8]/85 tracking-[-0.01em]">
-                {item.name}
-              </span>
-              <span className="w-8 h-[1px] bg-[#682C3B]" />
+      <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+        <div className="max-w-4xl space-y-6">
+          <p className="text-[0.72rem] tracking-[0.28em] uppercase text-[#B39B83]">
+            Identity in Motion
+          </p>
+          <h2 className="font-editorial text-[clamp(2.85rem,6.6vw,6rem)] leading-[0.95] tracking-[-0.025em] font-normal">
+            <span className="line-mask">
+              <span className="moment-line block">Confidence looks</span>
             </span>
-          ))}
+            <span className="line-mask">
+              <span className="moment-line block">
+                good on <span className="italic font-light text-[#B39B83]">you.</span>
+              </span>
+            </span>
+          </h2>
+          <p className="text-[0.98rem] sm:text-[1.0625rem] leading-[1.7] text-[#F6F1E8]/85 max-w-md">
+            Thoughtful colour, natural movement and a finish that feels unmistakably yours.
+          </p>
         </div>
       </div>
     </section>

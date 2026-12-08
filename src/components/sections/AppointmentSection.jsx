@@ -10,12 +10,13 @@ export default function AppointmentSection({ onOpenEnquiry, onOpenWhatsApp }) {
             <p className="text-[0.72rem] tracking-[0.24em] uppercase text-[#682C3B] font-medium">
               Appointments
             </p>
-            <h2 className="font-editorial text-[clamp(2.75rem,5.8vw,5rem)] leading-[0.96] tracking-[-0.025em] font-normal">
-              Make time for <span className="italic font-light text-[#682C3B]">you.</span>
+            <h2 className="font-editorial text-[clamp(2.65rem,5.5vw,4.85rem)] leading-[0.96] tracking-[-0.025em] font-normal">
+              Your next good hair day{' '}
+              <span className="italic font-light text-[#682C3B]">starts here.</span>
             </h2>
             <p className="text-[1rem] leading-[1.72] text-[#55524B] max-w-xl">
               Planning balayage, a colour refresh, curly hair styling or bridal hair in Townsville?
-              Send an appointment enquiry or call the salon directly.
+              Send an appointment enquiry or call the salon on {SALON_INFO.phone.display}.
             </p>
           </div>
 
@@ -25,7 +26,7 @@ export default function AppointmentSection({ onOpenEnquiry, onOpenWhatsApp }) {
               onClick={() => onOpenEnquiry()}
               className="inline-flex items-center justify-center gap-3 bg-[#682C3B] text-[#FFFDF9] px-7 py-4 text-[0.8rem] font-medium tracking-[0.08em] uppercase hover:bg-[#171714] transition-colors duration-300 cursor-pointer group"
             >
-              <span>Book an Appointment</span>
+              <span>Appointment enquiry</span>
               <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </button>
 

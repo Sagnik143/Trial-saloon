@@ -1,26 +1,32 @@
 import { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, Expand, X } from 'lucide-react';
 import { INSPIRATION_GALLERY } from '../../data/salon';
-
-const FRAME_CLASSES = [
-  'w-[78vw] sm:w-[46vw] lg:w-[31vw] max-w-[440px] aspect-[3/4]',
-  'w-[84vw] sm:w-[56vw] lg:w-[40vw] max-w-[560px] aspect-[4/3] lg:mt-12',
-  'w-[76vw] sm:w-[44vw] lg:w-[28vw] max-w-[400px] aspect-square',
-  'w-[78vw] sm:w-[46vw] lg:w-[31vw] max-w-[440px] aspect-[3/4] lg:mt-8',
-  'w-[82vw] sm:w-[52vw] lg:w-[36vw] max-w-[520px] aspect-[4/3]',
-  'w-[78vw] sm:w-[44vw] lg:w-[29vw] max-w-[420px] aspect-[4/5] lg:mt-10',
-];
+import { gsap, prefersReducedMotion } from '../../utils/motion';
 
 export default function InspirationGallery() {
-  const trackRef = useRef(null);
+  const sectionRef = useRef(null);
   const [lightboxIndex, setLightboxIndex] = useState(null);
+  const [colour, balayage, curly, blowout, bridal, detail] = INSPIRATION_GALLERY;
 
-  const scrollTrack = (direction) => {
-    const el = trackRef.current;
-    if (!el) return;
-    const distance = Math.max(300, el.clientWidth * 0.65);
-    el.scrollBy({ left: direction * distance, behavior: 'smooth' });
-  };
+  useEffect(() => {
+    if (prefersReducedMotion()) return undefined;
+    const ctx = gsap.context(() => {
+      gsap.from('.lookbook-card', {
+        y: 26,
+        opacity: 0,
+        duration: 0.72,
+        stagger: 0.1,
+        ease: 'power3.out',
+        immediateRender: false,
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: 'top 76%',
+          once: true,
+        },
+      });
+    }, sectionRef);
+    return () => ctx.revert();
+  }, []);
 
   useEffect(() => {
     if (lightboxIndex === null) return undefined;
@@ -30,7 +36,9 @@ export default function InspirationGallery() {
         setLightboxIndex((prev) => (prev + 1) % INSPIRATION_GALLERY.length);
       }
       if (e.key === 'ArrowLeft') {
-        setLightboxIndex((prev) => (prev - 1 + INSPIRATION_GALLERY.length) % INSPIRATION_GALLERY.length);
+        setLightboxIndex(
+          (prev) => (prev - 1 + INSPIRATION_GALLERY.length) % INSPIRATION_GALLERY.length
+        );
       }
     };
     document.body.style.overflow = 'hidden';
@@ -43,96 +51,85 @@ export default function InspirationGallery() {
 
   const activePhoto = lightboxIndex !== null ? INSPIRATION_GALLERY[lightboxIndex] : null;
 
+  const renderFigure = (item, idx, aspectClass, extraClass = '') => (
+    <figure key={item.id} className={`lookbook-card group ${extraClass}`}>
+      <div className={`editorial-image-wrap relative ${aspectClass}`}>
+        <img
+          src={item.image}
+          alt={item.alt}
+          className="w-full h-full object-cover object-[50%_24%]"
+          loading="lazy"
+        />
+        <button
+          type="button"
+          onClick={() => setLightboxIndex(idx)}
+          aria-label={`Inspect ${item.title}`}
+          className="absolute bottom-3 right-3 w-10 h-10 bg-[#171714]/80 text-[#F6F1E8] inline-flex items-center justify-center opacity-100 sm:opacity-0 sm:group-hover:opacity-100 focus-visible:opacity-100 transition-opacity duration-200 cursor-pointer hover:bg-[#682C3B]"
+        >
+          <Expand className="w-4 h-4" />
+        </button>
+      </div>
+      <figcaption className="mt-3 pt-2.5 border-t border-[#B39B83]/45 flex items-baseline justify-between gap-4">
+        <span className="font-editorial text-xl text-[#171714]">{item.title}</span>
+        <span className="text-xs text-[#55524B] text-right">{item.caption}</span>
+      </figcaption>
+    </figure>
+  );
+
   return (
     <section
+      ref={sectionRef}
       id="gallery"
-      className="bg-[#F6F1E8] text-[#171714] py-20 sm:py-24 lg:py-32 overflow-hidden"
+      className="bg-[#FFFDF9] text-[#171714] py-20 sm:py-24 lg:py-32"
     >
       <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 pb-10 sm:pb-14 border-b border-[#B39B83]/45 items-end">
+        {/* Header */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 pb-12 sm:pb-16 border-b border-[#B39B83]/45 items-end">
           <div className="lg:col-span-6">
             <p className="text-[0.72rem] tracking-[0.24em] uppercase text-[#682C3B] font-medium mb-3">
-              Gallery
+              Editorial Lookbook
             </p>
             <h2 className="font-editorial text-[clamp(2.4rem,4.6vw,3.9rem)] leading-[1.0] tracking-[-0.025em] font-normal">
               Texture, tone &amp; <span className="italic font-light text-[#682C3B]">detail.</span>
             </h2>
           </div>
 
-          <div className="lg:col-span-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <div className="space-y-1.5 max-w-sm">
-              <p className="text-[0.95rem] leading-[1.65] text-[#2F2D28]">
-                A curated lookbook of colour, balayage, natural curls, blowouts and bridal styling.
-              </p>
-              <p className="text-xs text-[#55524B]">
-                Styling inspiration only, not verified salon client work.
-              </p>
+          <div className="lg:col-span-5 lg:col-start-8 space-y-1.5">
+            <p className="text-[0.95rem] leading-[1.68] text-[#2F2D28]">
+              A curated collection of dimensional colour, balayage, natural curls, polished
+              blowouts and bridal hair.
+            </p>
+            <p className="text-xs text-[#55524B]">
+              Styling inspiration only, not verified salon client work.
+            </p>
+          </div>
+        </div>
+
+        {/* Asymmetric Magazine Lookbook */}
+        <div className="pt-12 sm:pt-16 space-y-12 lg:space-y-16">
+          {/* Spread 1 */}
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-10 items-start">
+            {renderFigure(colour, 0, 'aspect-[3/4]', 'md:col-span-5')}
+
+            <div className="md:col-span-7 grid grid-cols-1 sm:grid-cols-12 gap-8 md:pt-12">
+              {renderFigure(balayage, 1, 'aspect-[16/10]', 'sm:col-span-12')}
+              {renderFigure(curly, 2, 'aspect-square', 'sm:col-span-7 sm:col-start-6')}
+            </div>
+          </div>
+
+          {/* Spread 2 */}
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-10 items-end">
+            <div className="md:col-span-7 grid grid-cols-1 sm:grid-cols-12 gap-8 order-2 md:order-1 items-start">
+              {renderFigure(detail, 5, 'aspect-[4/5]', 'sm:col-span-6')}
+              {renderFigure(bridal, 4, 'aspect-[4/3]', 'sm:col-span-6 sm:mt-14')}
             </div>
 
-            <div className="flex items-center gap-2 shrink-0">
-              <button
-                type="button"
-                onClick={() => scrollTrack(-1)}
-                aria-label="Scroll gallery left"
-                className="w-11 h-11 inline-flex items-center justify-center border border-[#B39B83] text-[#171714] hover:bg-[#171714] hover:text-[#F6F1E8] hover:border-[#171714] transition-colors cursor-pointer"
-              >
-                <ChevronLeft className="w-4 h-4" />
-              </button>
-              <button
-                type="button"
-                onClick={() => scrollTrack(1)}
-                aria-label="Scroll gallery right"
-                className="w-11 h-11 inline-flex items-center justify-center border border-[#B39B83] text-[#171714] hover:bg-[#171714] hover:text-[#F6F1E8] hover:border-[#171714] transition-colors cursor-pointer"
-              >
-                <ChevronRight className="w-4 h-4" />
-              </button>
-            </div>
+            {renderFigure(blowout, 3, 'aspect-[3/4]', 'md:col-span-5 order-1 md:order-2')}
           </div>
         </div>
       </div>
 
-      {/* Horizontal Editorial Track (Native Scroll + Snap, Zero Scroll Trapping) */}
-      <div
-        ref={trackRef}
-        tabIndex={0}
-        aria-label="Styling inspiration gallery"
-        onKeyDown={(e) => {
-          if (e.key === 'ArrowRight') scrollTrack(1);
-          if (e.key === 'ArrowLeft') scrollTrack(-1);
-        }}
-        className="mt-10 sm:mt-12 flex gap-5 sm:gap-7 lg:gap-9 overflow-x-auto snap-x snap-mandatory no-scrollbar px-5 sm:px-8 lg:px-12 pb-4 items-start focus-visible:outline-[#682C3B]"
-      >
-        {INSPIRATION_GALLERY.map((item, idx) => (
-          <figure
-            key={item.id}
-            className="shrink-0 snap-start group"
-          >
-            <div className={`editorial-image-wrap relative ${FRAME_CLASSES[idx]}`}>
-              <img
-                src={item.image}
-                alt={item.alt}
-                className="w-full h-full object-cover object-top"
-                loading="lazy"
-              />
-              <button
-                type="button"
-                onClick={() => setLightboxIndex(idx)}
-                aria-label={`Open ${item.title} in lightbox`}
-                className="absolute bottom-3 right-3 w-10 h-10 bg-[#171714]/80 text-[#F6F1E8] inline-flex items-center justify-center opacity-100 sm:opacity-0 sm:group-hover:opacity-100 focus-visible:opacity-100 transition-opacity duration-200 cursor-pointer hover:bg-[#682C3B]"
-              >
-                <Expand className="w-4 h-4" />
-              </button>
-            </div>
-            <figcaption className="mt-3 pt-2.5 border-t border-[#B39B83]/45 flex items-baseline justify-between gap-4">
-              <span className="font-editorial text-xl text-[#171714]">{item.title}</span>
-              <span className="text-xs text-[#55524B]">0{idx + 1}</span>
-            </figcaption>
-            <p className="text-xs text-[#55524B] mt-0.5">{item.caption}</p>
-          </figure>
-        ))}
-      </div>
-
-      {/* Accessible Lightbox Modal */}
+      {/* Lightbox Modal */}
       {activePhoto && (
         <div
           role="dialog"

@@ -3,7 +3,8 @@ import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
 import HeroSection from './components/sections/HeroSection';
 import EditorialIntroSection from './components/sections/EditorialIntroSection';
-import ServicesSection from './components/sections/ServicesSection';
+import SignatureServicesCarousel from './components/sections/SignatureServicesCarousel';
+import ColourShowcaseSection from './components/sections/ColourShowcaseSection';
 import SignatureMomentSection from './components/sections/SignatureMomentSection';
 import InspirationGallery from './components/sections/InspirationGallery';
 import SalonStorySection from './components/sections/SalonStorySection';
@@ -31,7 +32,8 @@ export default function App() {
       <main className="flex-1">
         <HeroSection onOpenEnquiry={openEnquiry} />
         <EditorialIntroSection />
-        <ServicesSection onEnquireService={openEnquiry} />
+        <SignatureServicesCarousel onEnquireService={openEnquiry} />
+        <ColourShowcaseSection onEnquireService={openEnquiry} />
         <SignatureMomentSection />
         <InspirationGallery />
         <SalonStorySection onOpenEnquiry={openEnquiry} />
